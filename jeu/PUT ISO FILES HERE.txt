@@ -1,0 +1,6 @@
+Placer ici l'image du disque US de Dark Savior (BIN/CUE) :
+Put the US Dark Savior disc image (BIN/CUE) here:
+
+  Dark Savior (USA).cue
+  Dark Savior (USA) (Track 1).bin
+  Dark Savior (USA) (Track 2).bin

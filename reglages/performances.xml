@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Réglages de performance de la DS. Lu À LA CONSTRUCTION (construire.bat) : outils/extraction/reglages_performances.py écrit
+  ds/include/reglages_performances.h. Modifier ce fichier puis relancer construire.bat.
+-->
+<performances>
+  <!-- Saut d'images (frameskip) : quand le jeu prend du retard, le rendu d'une image est sauté et la logique rattrape, pour
+       garder la vitesse de la Saturn (30 images du jeu par seconde, ralenti du KO et FX du Bilanium compris). Jamais pendant
+       le titre ni pendant l'envoi des textures d'une salle. Aucun appui de la manette n'est perdu (lue à chaque retour vertical,
+       frameskip actif ou non).
+       actif : non = jamais de saut ; 15 ou 20 = images affichées par seconde au moins ; oui = 15 ; 30 = jamais de saut (comme non).
+       Écran du bas avec le saut : « images du jeu / images affichées FPS ». docs/performance.md « Saut d'images ». -->
+  <option id="frameskip" nom="Saut d'images" actif="non"/>
+</performances>

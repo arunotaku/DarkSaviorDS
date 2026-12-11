@@ -1,0 +1,35 @@
+# cibles d appels dynamiques découvertes à l exécution (simulation_joueur.py)
+6019d36
+601afce
+601bd22
+601bdb4
+601be10
+601bec8
+601bed4
+601bee0
+601beec
+601b68e
+601b71a
+601b7a6
+2a138c   # 0x2A12F0 jsr @r0 : motif de remplissage de fenêtre (sans elle : 0x002A138C écrit dans 0x2FB004-2F)
+2a0a88   # 0x0600CF8E (vecteur 0x2920D4) : recharger le slot courant (sauvegarde.c, reprise de partie)
+2938d6   # 0x0600CB1C (vecteur 0x292008) et titre 0x29F970 : init des fenêtres du système (init 0x0600CAF8 traduite, sauvegarde_titre)
+292438   # 0x0600CB2C (vecteur 0x292018) : init du système (init 0x0600CAF8 traduite)
+6019a1e   # suite de l'exécuteur de scripts (jmp depuis 0x0601B460..B488) : sans elle, chaque opcode « continuer » finissait l'image de l'objet (docs/camera.md)
+6012bdc
+6012be0
+6012be6
+6012bee
+6012bf4
+6012bfa
+6012c00
+6012c04
+6027b0c   # images rémanentes de Garian : étapes rangées en *(0x2FB11C+0x18), appelées par 0x060279F0 (jsr @r0). docs/fx_file.md
+6027b48
+6027ba2
+6027bd2
+6010626   # R tenu (0x0600F4DA, jmp @r0) : regarder autour (croix : angles 0x060FDD52 / 54 ; Y / Z : focale -10 / +10). main.c, docs/camera.md
+60106e8   # L tenu (0x0600F4E6) : Garian ne marche plus, la croix tourne la caméra (0x060FDD58 / 5A), Y / Z : focale
+6027dac   # éclair de couleur des combattants (0x06027D60, table 0x06027D9C : jsr @r7) : prend la demande +6 de 0x2FB040 / 0x2FB080. docs/combats.md
+6027dc8
+6027dce   # couleurs de 0x060FEE38 / 78 éclaircies (table 0x060281D0) puis file 0x060126B0 vers la table VDP1 du combattant

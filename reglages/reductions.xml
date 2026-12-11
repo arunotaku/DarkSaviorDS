@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Textures du décor divisées par deux (moitié exacte : chaque bloc de 2 x 2 points donne sa couleur la plus présente ; égalité :
+  haut-gauche, haut-droite, bas-gauche, bas-droite). Lu À LA CONSTRUCTION (construire.bat) : outils/extraction/reglages_reductions.py
+  écrit ds/nitrofiles/reductions.bin (pixels déjà réduits) et ds/include/reglages_reductions.h. La DS ne calcule rien.
+  Modifier ce fichier puis relancer construire.bat. Doc : docs/vram_textures.md
+
+  Une ligne par CARTE (fichier PROGRAM.0xx), pas par salle : une texture est partagée par toutes les salles de sa carte dans la
+  zone décor de la VRAM (salle.c).
+  fichier  : n° du fichier de la carte (011, 056...).
+  ids      : n° USA des textures (planche : outils\lancer\extraire_textures_salles.bat <salle> ; viewer : SELECT), quel que soit
+             le disque construit (retrouvées par leur image), séparés par des virgules ;
+             « a-b » = de a à b. Retirer un n° rend la texture en taille réelle.
+  salles   : pour mémoire seulement, salles de la carte qui débordaient de la VRAM (mesure du 07/11/2026).
+  Ligne propre à UNE salle (12/11/2026) : une 2e ligne pour la même carte, dont « salles » ne nomme qu'une salle, ex.
+             <carte fichier="056" salles="056_07" ids="..."/>. Elle vaut pour cette salle seule et y REMPLACE la ligne de la carte :
+             ses ids sont la liste complète des textures réduites dans la salle (copier la ligne de la carte, retirer les n° à
+             rendre en taille réelle, ajouter ceux à sacrifier). Les autres salles de la carte gardent la ligne de la carte.
+             En entrant dans la salle, les textures qui changent de taille sont recopiées dans la VRAM pendant le fondu.
+  Avec la taille des textures corrigée (08/11/2026), d'autres cartes débordent : voir docs/vram_textures.md et l'avertissement.
+  Avertissement : si une salle ne tient plus dans la zone décor (1312 lignes de 256 points, salle.c DECOR_LIGNES), construire.bat
+  l'écrit (mesure refaite quand ce fichier change, quelques minutes).
+-->
+<reductions>
+
+   <carte fichier="010" salles="010_00 010_01 010_05" ids="021,023,028,057,063,091,092,092,093,101,103,106,107,112,127"/>
+   <!--Pont Bateau -->
+
+  <carte fichier="015" salles="015_01 015_02 015_03 015_04 015_05" ids="004,006,007,008,011,012,013,015,016,018,019,027,028,029,037,038,044,045,046,047,048,049,051,052,053,055,056,057,084,087,090,093,096,100,115,118,119,127,158,159,160,168"/>
+  <!--Vers la JLO P1 -->
+  <carte fichier="012" salles="012_00 012_01 012_02 012_03 012_04 012_05" ids="009,010,012,013,014,015,016,017,019,020,021,022,024,025,026,053,056,059,062,065,080,082,083,087,088,090,092,093,094,100,103,104,110,115,116,143,144,145,147,197,198,205,210,211,217,218,219,220,221,225,229,230,231"/>
+  <!--Vers la JLO P2 -->
+  <carte fichier="079" salles="079_01 079_02 079_03 079_04 079_04" ids="059,060,061,063,064,065,066,067,068,070,071,072,073,075,076,077,104,107,110,113,116,120,131,133,134,136,138,139,141,143,144,145,151,154,155,161,163,166,167,194,195,196,216,217,218"/>
+  <!--Vers la JLO P3 -->
+
+  <carte fichier="011" salles="011_06" ids="27,36,39,47,51,52,53,54,55,56,60,62,63,64,65,66,69,70,72,92,98,100,103,105,113,117,118,119,120,121,125,133-138,134"/>
+  <!--J City Cinematic P1-->
+  
+  <carte fichier="011" salles="011_00 011_08 011_14 011_07" ids="27,47,51,60,62,63,64,65,66,69,98,100,113,116,129-132,133-138"/>
+  <!--J City P1-->
+
+  <carte fichier="056" salles="056_07" ids="70,75,76,81,84,94,098-101,98,99,100,101,102,104,148,149,150,158,161,168,169,173,174,176,177,178,182,184,185,187,189,190,215,219,221,224,226,228,230,233,236,237,238,239,240,244,246,252-257,258,261,264"/>
+  <!--J City Cinematic P2-->
+  
+  <carte fichier="056" salles="056_06 056_09 056_08" ids="59,70,76,81,84,94,98,99,100,101,102,104,148,149,169,150,173,175,182,184,185,186,187,190,221,219,233,248,249,250,251,252,253,255,256,257"/>
+  <!--J City P2-->
+  
+  <carte fichier="083" salles="083_04" ids="6,8,26,27,28,36,39,47,48,50,51,52,54,56,60,62,63,65,66,68,69,094,097,98,103,105,109,111,113,117,118,119,120,121,125,127,133-138,134"/>
+  <!--J City Cinematic P3-->
+  
+  <carte fichier="078" salles="078_00" ids="26,27,28,47,51,56,60,62,63,65,66,67,68,69,98,113,117,127,129,130,131,132,133,134,135,136,137,138,140,141"/>
+  <!--J City P3-->
+
+  <carte fichier="030" salles="030_00 030_06" ids="016, 018, 026, 027, 028, 036, 039, 051, 060, 062, 063, 064, 065, 066, 067, 068, 069, 073, 098, 113, 116, 117, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141"/>
+  <!--J City -->
+
+  <carte fichier="099" salles="099_02" ids="008, 009, 010, 011, 012, 013, 014, 015, 016, 017, 018, 019, 020, 021, 022, 023, 024, 030, 031, 035, 036, 037, 043, 054, 055, 056, 058, 059, 060, 061, 062, 063, 064, 065, 100, 101"/>
+  <!--Chateau -->
+  <carte fichier="091" salles="091_02" ids="008, 009, 010, 011, 012, 013, 014, 015, 016, 017, 018, 019, 020, 021, 022, 023, 024, 030, 031, 035, 036, 037, 043, 054, 055, 056, 058, 059, 060, 061, 062, 063, 064, 065, 100, 101"/>
+  <!--Chateau -->
+
+  <carte fichier="093" salles="093_00 093_01 093_02 093_03" ids="034, 36-44, 045-075, 78-88, 090, 091, 092, 093, 095, 096, 098, 100, 102, 103, 113, 115, 118, 122, 123, 125"/>
+  <!--Tron  -->
+  <carte fichier="084" salles="084_00" ids="034, 36-44, 045-077, 80-90, 092, 093, 094, 098, 104, 105, 110, 114, 116, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128"/>
+  <!--Tron  -->
+  <carte fichier="090" salles="090_00" ids="034, 36-44, 045-077, 80-90, 092, 093, 094, 095, 097, 098, 100, 102, 104, 105, 114, 115, 116, 117, 119, 123, 125, 127, 132"/>
+  <!--Tron  -->
+
+  <carte fichier="068" salles="068_03 068_01" ids="003, 012, 22-45, 046, 055, 064, 066, 074, 076, 077, 095, 119, 125, 128, 131, 136, 137, 138, 139, 163, 164, 167-178, 181"/>
+  <!--Manoir -->
+
+
+
+  <carte fichier="076" salles="076_01 076_02" ids="000, 003, 004, 011, 015, 017, 018, 022, 023, 025, 026, 030, 031, 032, 034, 035, 036, 037, 040, 041, 042, 043, 045, 046, 047, 048, 049, 050, 053, 055, 057, 059, 062, 063, 066, 073, 082, 083, 084, 085, 086, 087, 088, 089, 090, 091, 092, 093, 094, 095, 096, 097, 098, 099, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172"/> 
+  <!--Title Screen Parallel 3-->
+  <carte fichier="055" salles="055_01" ids="068, 069, 070, 071, 072, 073, 074, 075, 076, 077, 078, 079, 080, 081, 082, 083, 084, 085, 086, 087, 088, 089, 090, 091, 092, 093, 094, 095, 096, 097, 098, 099, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158"/>
+  <!--Title Screen Parallel 2-->
+  <carte fichier="028" salles="028_01" ids="056, 057, 058, 059, 060, 061, 062, 063, 064, 065, 066, 067, 068, 069, 070, 071, 072, 073, 074, 075, 076, 077, 078, 079, 080, 081, 082, 083, 084, 085, 086, 087, 088, 089, 090, 091, 092, 093, 094, 095, 096, 097, 098, 099, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146"/>
+  <!--Title Screen Parallel 1-->
+</reductions>

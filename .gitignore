@@ -1,0 +1,51 @@
+# Données du jeu (droit d'auteur) : jamais versionnées
+*.bin
+*.cue
+*.iso
+*.zip
+extrait/
+# Image du disque (README.md) : seul le fichier d'explication est suivi
+jeu/*
+!jeu/PUT ISO FILES HERE.txt
+
+# Fichiers générés par la construction (contiennent des données ou du code du jeu)
+ds/nitrofiles/
+ds/build/
+ds/arm7/build/
+ds/*.nds
+ds/*.elf
+ds/arm7/*.elf
+ds/*.ds.gba
+*.nds
+*.map
+ds/source/saturn_logique.c
+ds/source/saturn_logique_*.c
+ds/arm7/source/pilote_son.c
+ds/modules/m*.c
+ds/modules/liste.txt
+ds/include/modules_liste.h
+ds/include/saturn_fdecl.h
+ds/include/reglages_*.h
+ds/include/liens_salles.h
+ds/include/cd_pistes.h
+ds/.empreinte_*
+ds/.empreintes/
+
+# Émulateur, carte SD et sauvegardes
+melonDS.exe
+melonDS.toml
+*.ml[1-8]
+SD/
+*.sav
+
+# Divers
+__pycache__/
+*.pyc
+.DS_Store
+
+# Images : seules celles du titre et du game over sont suivies
+images/*
+!images/CLIMAX.png
+!images/SEGA.png
+!images/GO.png
+!images/DS.png

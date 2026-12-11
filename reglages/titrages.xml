@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Réglages des titrages / fenêtres VDP2 de la DS. Lu À LA COMPILATION (construire.bat) : outils/extraction/reglages_titrages.py
+  génère ds/include/reglages_titrages.h. Modifier ce fichier puis relancer construire.bat. Doc : docs/reglages_titrages.md
+
+  x, y   : pivot CENTRAL de l'élément, en pixels, repère 256 x 192 (x 0-256, y 0-192).
+  ecran  : 0 = bas, 1 = haut, 2 = les deux (inscriptions de combat seulement : Barre de vie (jeu, combat), Barre de vie ennemi, leurs Portraits,
+           Ecrans de combat, Pause ; même pivot sur les deux écrans). Toutes les inscriptions de combat en bas (0) : le fond VDP2 du haut garde toute
+           sa place pendant le combat (docs/vdp2.md) ; une seule en haut (1 ou 2) : 512 cases lui sont gardées pendant tout le combat.
+  branche: "oui" = le jeu applique x, y, ecran ; "non" = réservé / sans effet. Pour un titrage "Titrage NN ..." : "oui" = le jeu l'affiche au pivot x, y sur l'écran choisi ; "non" = place d'origine du jeu.
+  Les fenêtres tracées dans la grille de cases du VDP2 (barre de vie, timer) sont posées à la case de 8 px la plus proche.
+  <global> : valeurs par défaut en pixels ; un <titrage> peut les surcharger avec les mêmes attributs.
+    espacement_px : écart ajouté après chaque lettre ;  bordure_px : épaisseur du contour des lettres ;
+    espace_px     : largeur d'une espace.
+  Ajouter un élément ou une fenêtre : suivre docs/affichage_ds.md §5 point par point avant de coder.
+-->
+<titrages>
+  <global espacement_px="1" bordure_px="0" espace_px="5"/>
+
+  <titrage nom="Ecrans de combat" ecran="0" x="128" y="100" branche="oui"/>  <!-- (248 x 144 px, carte col. 7-37 lig. 7-24) -->
+  
+  <titrage nom="Timer Bateau" ecran="0" x="224" y="16"  branche="oui"/>
+  <titrage nom="Pause" ecran="0" x="128" y="95"  branche="oui"/>
+  <!-- logo PAUSE (Start), 48 x 16 px -->
+  
+  <titrage nom="Boutique monnaies" ecran="0" x="212" y="20"  branche="oui"/>
+  <!-- page F082 : chocolat, magazine, bouteille et stock (72 x 24 px, carte col. 32-40 lig. 15-17) -->
+  <titrage nom="Boutique objet vendu" ecran="0" x="130" y="20"  branche="oui"/>
+  <!-- page F082 : objet à acheter (24 x 24 px, carte col. 3-5 lig. 15-17) -->
+  
+  <titrage nom="Barre de vie" ecran="0" x="60"  y="20"  branche="oui"/>
+  <!-- barre de Garian hors combat (120 x 24 px, carte col. 4-18 lig. 2-4) ; pivot = centre de la barre, x 60 = bord gauche -->
+  
+  <titrage nom="Barre de vie combat" ecran="0" x="60"  y="20"  branche="oui"/>
+  <!-- barre de Garian en combat (autre dessin que celle du jeu : 120 x 32 px, carte col. 5-19 lig. 2-5) ; x 60 = bord gauche -->
+  <titrage nom="Portrait barre de vie" ecran="0" x="16"  y="40"  branche="oui"/>
+  <!-- petit portrait de Garian (24 x 24 px, carte col. 3-5 lig. 3-5) -->
+  <titrage nom="Portrait barre de vie combat" ecran="0" x="16"  y="40"  branche="oui"/>
+  <!-- petit portrait de Garian en combat (24 x 24 px, carte col. 3-5 lig. 3-5) -->
+  <titrage nom="Barre de vie ennemi" ecran="0" x="196" y="20"  branche="oui"/>
+  <!-- barre du boss (120 x 24 px, carte col. 24-38 lig. 2-4) ; x 196 = bord droit (200 avant le 15/11 : même place) -->
+  <titrage nom="Portrait barre de vie ennemi" ecran="0" x="238" y="40"  branche="oui"/>
+  <!-- petit portrait du boss (24 x 24 px, carte col. 38-40 lig. 3-5) -->
+
+  <titrage nom="Menu des sauvegardes" ecran="0" x="128" y="64" branche="oui"/>
+  <!-- oiseau noir : cadres des slots (rectangle du jeu 24 x 15 cases) ; « non » = place Saturn en haut -->
+  
+  <titrage nom="Carnet"       ecran="0" x="128" y="96"  branche="oui"/>
+  <titrage nom="Dialogue"     ecran="0" x="128" y="144" branche="oui"/>
+  <titrage nom="Portrait de dialogue" ecran="0" x="128" y="56" branche="oui"/>
+  <!-- page F090-F09F (commande de dialogue 1C / 1D) : portrait centré 96 x 96 px (carte col. 16-27 lig. 5-16) -->
+  <titrage nom="Fleche de suite"      ecran="0" x="245" y="180" branche="non"/>
+  <titrage nom="Oui Non"              ecran="0" x="175" y="168" branche="non"/>
+
+  <titrage nom="Legende" ecran="0" x="128" y="96" branche="oui"/>
+  <!-- légende des fresques (Lavian Ruins, PROGRAM.514 / 515) : 256 px de large, 32 à 96 px de haut, jusqu'à 337 cases ; en haut (1), le NBG0
+       n'a que 256 cases : lettres coupées. « non » = place Saturn en haut -->
+
+  <!-- Titrages de PROGRAM.003 (0x295B80), numéro d'image n° de la banque PROGRAM.507/508/509/517. -->
+  <titrage nom="Titrage 00 A role playing fable" ecran="1" x="128" y="90" branche="oui"/>
+  <!-- banque 507 n°0, 256x32 -->
+  <titrage nom="Titrage 01 Climax presents" ecran="1" x="124" y="80" branche="oui"/>
+  <!-- 507-509 n°1, 176x64 -->
+  <titrage nom="Titrage 02 Program" ecran="1" x="124" y="80" branche="oui"/>
+  <!-- n°2, 128x40 -->
+  <titrage nom="Titrage 03 Written" ecran="1" x="124" y="80" branche="oui"/>
+  <!-- n°3, 176x40 -->
+  <titrage nom="Titrage 04 Composed" ecran="1" x="124" y="80" branche="oui"/>
+  <!-- n°4, 176x40 -->
+  <titrage nom="Titrage 05 Illustrated" ecran="1" x="124" y="80" branche="oui"/>
+  <!-- n°5, 208x40 -->
+  <titrage nom="Titrage 06 Parallel I II III" ecran="1" x="128" y="160" branche="oui"/>
+  <!-- n°6 : 507 = I, 508 = II, 509 = III, même réglage -->
+  <titrage nom="Titrage 08 Jailers Island" ecran="1" x="128" y="96" branche="non"/>
+  <!-- n°8 : 507 = bilan, 508 = Garian, même réglage -->
+  <titrage nom="Titrage 09 Deadmans Castle" ecran="1" x="128" y="96" branche="non"/>
+  <!-- n°9, 208x40 -->
+
+  <!--Inconnus -->
+  <titrage nom="Titrage 10 Debose" ecran="1" x="128" y="96" branche="non"/>  <!-- 509/517 n°10 : nom « DEBOSE » en petite police (type 0x0A, 48x16 dessinés, champ 1072x16) -->
+  <titrage nom="Titrage 11 Blade" ecran="1" x="128" y="96" branche="non"/>  <!-- n°11 : « BLADE » (champ 1104x16) -->
+  <titrage nom="Titrage 12 Sean" ecran="1" x="128" y="96" branche="non"/>  <!-- n°12 : « SEAN » (champ 1088x16) -->
+  <titrage nom="Titrage 13 Meg" ecran="1" x="128" y="96" branche="non"/>  <!-- n°13 : « MEG » (champ 1104x16) -->
+  <titrage nom="Titrage 14 TBC in Parallel IV" ecran="1" x="128" y="96" branche="non"/>  <!-- 509 n°14, 192x40 -->
+  <titrage nom="Pages systeme sans zone (0x2D026C)" ecran="1" x="128" y="96" branche="non"/>  <!-- rappel 0x296C84 : pages de 0x29AE90 sans zone DS (les autres : combat, boutique, portrait, slots) -->
+  <!-- flèches de caméra (L : côtés ; R : coins), 1 px = 1 px, collées aux bords -->
+  <titrage nom="Fleche L haut"   ecran="0" x="128" y="8"   branche="oui"/>  <!-- 32 x 16 px -->
+  <titrage nom="Fleche L bas"    ecran="0" x="128" y="184" branche="oui"/>
+  <titrage nom="Fleche L gauche" ecran="0" x="8"   y="96"  branche="oui"/>  <!-- 16 x 32 px -->
+  <titrage nom="Fleche L droite" ecran="0" x="248" y="96"  branche="oui"/>
+  <titrage nom="Fleche R haut gauche" ecran="0" x="8"   y="8"   branche="oui"/>  <!-- 16 x 16 px -->
+  <titrage nom="Fleche R haut droite" ecran="0" x="248" y="8"   branche="oui"/>
+  <titrage nom="Fleche R bas gauche"  ecran="0" x="8"   y="184" branche="oui"/>
+  <titrage nom="Fleche R bas droite"  ecran="0" x="248" y="184" branche="oui"/>
+  <titrage nom="Inconnu 3 (0x2D0430)" ecran="1" x="128" y="96" branche="non"/>  <!-- rappel 0x29DFEC : un élément de 16 px à une place lue dans la table 0x2A3779 (+0x20 de l'enfant) ; rôle non vérifié -->
+</titrages>
